@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>que sera?</title>
+    
+    <!-- Fuentes estilo redondeadas, tiernas y con soporte perfecto para la Ñ y acentos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Jua&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f3e5f5; /* Fondo morado pastel */
+            color: #4a3b5c;
+            font-family: 'Jua', 'Fredoka', 'Comic Sans MS', sans-serif; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Contenedor central fijo para la pantalla de inicio */
+        .container-inicio {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Efecto de papel rasgado */
+        .efecto-papel-rasgado {
+            background: #ffffff;
+            clip-path: polygon(
+                0% 6px, 10px 5px, 25px 7px, 45px 5px, 65px 8px, 85px 5px, 100% 8px,
+                99% 30%, 100% 55%, 99% 80%, 100% 95%,
+                90% 99%, 70% 98%, 45% 100%, 20% 98%, 0% 99%,
+                1% 75%, 0% 50%, 1% 25%
+            );
+            position: relative;
+            box-shadow: 0 8px 24px rgba(147, 112, 219, 0.12);
+        }
+
+        .efecto-papel-rasgado::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed #e1bee7;
+            pointer-events: none;
+            clip-path: inherit;
+            z-index: 1;
+        }
+
+        /* Pantalla Inicial */
+        #pantalla-inicial {
+            padding: 35px 30px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #7e57c2; 
+            letter-spacing: 0.5px;
+        }
+        p {
+            color: #9575cd; 
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .btn-abrir {
+            background-color: #b39ddb; 
+            color: #ffffff;
+            font-family: 'Jua', 'Fredoka', sans-serif;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(179, 157, 219, 0.5);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-abrir:active {
+            transform: scale(0.95);
+        }
+        .btn-abrir:hover {
+            background-color: #9575cd; 
+        }
+
+        /* CONTENEDOR SORPRESA */
+        #bloque-sorpresa {
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+            animation: aparecer 0.8s ease forwards;
+        }
+
+        .personaje-lateral {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 280px;
+        }
+        .img-lateral {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px dashed #d1c4e9;
+            object-fit: cover;
+        }
+
+        .container-carta {
+            width: 100%;
+            max-width: 450px;
+            flex-shrink: 0;
+        }
+
+        .carta-blanca {
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        /* Foto central ahora es download.jpg */
+        .foto-cumple {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 3px solid #e1bee7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .mensaje {
+            font-size: 1.35rem;
+            line-height: 1.5;
+            text-align: left;
+            margin-bottom: 20px;
+            color: #5c4d70;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 950px) {
+            .personaje-lateral {
+                display: none;
+            }
+            #bloque-sorpresa {
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicial" class="container-inicio efecto-papel-rasgado">
+        <h1>Tienes una sorpresa de cumpleaños pendiente... 🎁</h1>
+        <p>Un pequeño detalle optimizado para Eli Pollito.</p>
+        <button class="btn-abrir" onclick="mostrarCarta()">Abrir Regalo 🚀</button>
+    </div>
+
+    <div id="bloque-sorpresa">
+        
+        <!-- COSTADO IZQUIERDO -->
+        <div class="personaje-lateral">
+            <img class="img-lateral" src="Shinobu x Tomioka.jpg" alt="Shinobu Kochou">
+        </div>
+
+        <!-- CENTRO: Tarjeta de cumpleaños con download.jpg -->
+        <div class="container-carta">
+            <div class="carta-blanca efecto-papel-rasgado">
+                <h1 style="color: #7e57c2; margin-bottom: 15px; font-size: 2.2rem; position: relative; z-index: 2;">¡Feliz Cumpleaños Eli! 🎂</h1>
+                
+                <img class="foto-cumple" src="download.jpg" alt="Imagen central">
+
+                <div class="mensaje">
+                    <p>te quiero mucho pollito pro, realmente has sido una personita increíblemente importante para mí entonces pues intenté hacer algo bonito con esto. Espero que sepas que siempre estaré ahí cuando lo necesites por qué tú nunca me criticaste y no desperdiciaste la comida por los niños de África, gracias por ser la shinobu de mi tomioka</p>
+                </div>
+                <p style="font-size: 2.2rem; position: relative; z-index: 2;">💜🦋🌊</p>
+            </div>
+        </div>
+
+        <!-- COSTADO DERECHO -->
+        <div class="personaje-lateral">
+            <img class="img-lateral" src="pollo.jpg" alt="Giyuu Tomioka">
+        </div>
+
+    </div>
+
+    <script>
+        function mostrarCarta() {
+            document.getElementById('pantalla-inicial').style.display = 'none';
+            document.getElementById('bloque-sorpresa').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
